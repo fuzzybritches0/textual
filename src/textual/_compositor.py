@@ -606,17 +606,23 @@ class Compositor:
                     # Get the region that will be updated
                     sub_clip = clip.intersection(child_region)
 
-                    if widget._anchored and not widget._anchor_released:
-                        new_scroll_y = (
+                    def get_new_scroll_y(arrange_result, widget) -> int:
+                        return (
                             arrange_result.spatial_map.total_region.bottom
                             - (
                                 widget.container_size.height
                                 - widget.scrollbar_size_horizontal
                             )
                         )
+
+                    def set_new_scroll_y(widget: Widget, new_scroll_y: int) -> None:
                         widget.set_reactive(Widget.scroll_y, new_scroll_y)
                         widget.set_reactive(Widget.scroll_target_y, new_scroll_y)
                         widget.vertical_scrollbar._reactive_position = new_scroll_y
+
+                    if widget._anchored and not widget._anchor_released:
+                        new_scroll_y = get_new_scroll_y(arrange_result, widget)
+                        set_new_scroll_y(widget, new_scroll_y)
 
                     if visible_only:
                         placements = arrange_result.get_visible_placements(
