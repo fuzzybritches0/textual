@@ -521,6 +521,10 @@ class Widget(DOMNode):
         self._anchor_released: bool = False
         """Has the anchor been released?"""
 
+        self._anchored_visual: bool = False
+        """Has this widget been anchored to its visual scroll position?"""
+        self._anchor_visual_last_max_y: int = 0
+
         """Flag to enable animation when scrolling anchored widgets."""
         self._cover_widget: Widget | None = None
         """Widget to render over this widget (used by loading indicator)."""
@@ -643,6 +647,16 @@ class Widget(DOMNode):
 
         """
         return self._anchored
+
+    @property
+    def is_anchored_visual(self) -> bool:
+        """Is this widget anchored to its visual scroll position?
+
+        See [anchor_visual()][textual.widget.Widget.anchor_visual] for an explanation of anchoring a widget
+        to its visual scroll position.
+
+        """
+        return self._anchored_visual
 
     @property
     def is_mouse_over(self) -> bool:
