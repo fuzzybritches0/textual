@@ -829,6 +829,30 @@ class Widget(DOMNode):
         ):
             self._anchor_released = False
 
+    def anchor_visual(self, anchor: bool = True) -> None:
+        """Anchor a scrollable widget to its visual scroll position.
+
+        A parent widget anchored to its visual scroll position will stay at its visual scroll
+        position if widgets are add, removed, or change their height, above its viewport. If
+        widgets get add, removed, or change their height, below the viewport, the anchoring
+        will chase the offset to the end of the parent widget. In other words, the default
+        behaviour with [anchor(False)] and [anchor_visual(False)], will be inverted.
+
+        Note:
+            [anchor()][textual.widget.Widget] takes precedence over [anchor_visual] if
+            [is_anchored][textual.widget.Widget] is `True`. However, it is good practice to also
+            call [anchor()][textual.widget.Widget] when mounting widgets above other widgets with
+            a viewport not yet filled entirely with widgets.
+
+        Args:
+            anchor: Anchor the widget if `True`, clear the anchor if `False`.
+
+        """
+        if anchor and self.is_container:
+            self._anchor_visual_last_max_y = self.max_scroll_y
+
+        self._anchored_visual = anchor
+
     def _check_disabled(self) -> bool:
         """Check if the widget is disabled either explicitly by setting `disabled`,
         or implicitly by setting `loading`.
