@@ -623,6 +623,14 @@ class Compositor:
                     if widget._anchored and not widget._anchor_released:
                         new_scroll_y = get_new_scroll_y(arrange_result, widget)
                         set_new_scroll_y(widget, new_scroll_y)
+                    elif widget._anchored_visual:
+                        new_max_y = get_new_scroll_y(arrange_result, widget)
+                        if new_max_y != widget._anchor_visual_last_max_y:
+                            offset = widget._anchor_visual_last_max_y - round(widget.scroll_y)
+                            if offset != 0:
+                                new_scroll_y = new_max_y - offset
+                                set_new_scroll_y(widget, new_scroll_y)
+                        widget._anchor_visual_last_max_y = new_max_y
 
                     if visible_only:
                         placements = arrange_result.get_visible_placements(
