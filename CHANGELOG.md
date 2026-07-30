@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.2.8] - 2026-06-30
+
+### Fixed
+
+- Fixed parsing Kitty extended keys with multiple codepoints https://github.com/Textualize/textual/pull/6592
+- Fixed crash when clicking in the Screen's padding https://github.com/Textualize/textual/pull/6598
+
+### Changed
+
+- super+backspace is now an alias for ctrl+u in Input and TextArea https://github.com/Textualize/textual/pull/6594
+- alt+backspace (option+backspace on Mac) has the same effect as ctrl+backspace in Input and TextArea https://github.com/Textualize/textual/pull/6593
+
 ## [8.2.7] - 2026-05-19 
 
 ### Added
@@ -3464,6 +3476,7 @@ https://textual.textualize.io/blog/2022/11/08/version-040/#version-040
 - New handler system for messages that doesn't require inheritance
 - Improved traceback handling
 
+[8.2.8]: https://github.com/Textualize/textual/compare/v8.2.7...v8.2.8
 [8.2.7]: https://github.com/Textualize/textual/compare/v8.2.6...v8.2.7
 [8.2.6]: https://github.com/Textualize/textual/compare/v8.2.5...v8.2.6
 [8.2.5]: https://github.com/Textualize/textual/compare/v8.2.4...v8.2.5
